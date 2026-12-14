@@ -184,8 +184,17 @@ button, input { font: inherit; color: inherit; }
 .steps li.is-on { opacity: 1; transform: none; filter: none; }
 .steps h3 { font-size: var(--fs-l); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
 .steps p { color: var(--ink-2); max-width: 38ch; }
-.wave { width: min(320px, 70%); height: 40px; overflow: visible; }
-.wave path { fill: none; stroke: var(--pen); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--wp, 0)); }
+/* heart-monitor trace: faint full line, a sweeping bright segment with a fading tail, a glowing head */
+.ecg { width: min(360px, 80%); height: 60px; overflow: visible; padding: 6px 0;
+  background: repeating-linear-gradient(90deg, rgba(47,90,72,.07) 0 1px, transparent 1px 20px), repeating-linear-gradient(0deg, rgba(47,90,72,.07) 0 1px, transparent 1px 20px); border-radius: 8px; }
+.ecg path { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; }
+.ecg-base { stroke-width: 1.2; opacity: .14; }
+.ecg-trail { stroke-width: 1.8; opacity: .45; stroke-dasharray: .45 1.55; animation: ecg-sweep 3.2s linear infinite; }
+.ecg-run { stroke-width: 2.2; stroke-dasharray: .16 1.84; animation: ecg-sweep-head 3.2s linear infinite; }
+.ecg-head { fill: var(--pen); filter: drop-shadow(0 0 4px rgba(223,240,79,.95)) drop-shadow(0 0 8px rgba(47,90,72,.5)); }
+@keyframes ecg-sweep { from { stroke-dashoffset: .45; } to { stroke-dashoffset: -1.15; } }
+@keyframes ecg-sweep-head { from { stroke-dashoffset: .16; } to { stroke-dashoffset: -1.44; } }
+@media (prefers-reduced-motion: reduce) { .ecg-trail, .ecg-run, .ecg-head { display: none; } .ecg-base { opacity: 1; } }
 .chat { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 56px; display: flex; justify-content: flex-end; opacity: 0; transform: translateY(20px) scale(.96); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .visit-frame.chat-on .chat { opacity: 1; transform: none; }
 .bubble { position: relative; max-width: 320px; padding: 14px 16px 26px; border-radius: 18px 18px 4px 18px; background: #e6f6d9; font-size: 15px; line-height: 1.4; box-shadow: 0 20px 40px rgba(0,0,0,.18); }

@@ -46,7 +46,7 @@
   const setClock = (hhmm) => cols.forEach((c, i) => (c.firstChild.style.transform = `translateY(-${hhmm[i]}em)`));
 
   // Sticky step scenes (help, visit)
-  const steps = $$("#visit .steps li"), clockNote = $(".clock-note"), visitFrame = $(".visit-frame"), wave = $(".wave");
+  const steps = $$("#visit .steps li"), clockNote = $(".clock-note"), visitFrame = $(".visit-frame");
   const scenes = $$("[data-steps]").map((sec) => ({
     sec, n: +sec.dataset.steps, cur: -1,
     items: $$(".help-list > li, .steps > li", sec),
@@ -86,7 +86,6 @@
     scenes.forEach((s) => {
       const p = prog(s.sec);
       activate(s, Math.min(s.n - 1, Math.floor(p * s.n)));
-      if (s.sec.id === "visit") set(wave, "--wp", p.toFixed(3));
     });
 
     // Full-bleed media shrinks into its half, then the copy arrives

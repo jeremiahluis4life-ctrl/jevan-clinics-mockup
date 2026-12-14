@@ -120,7 +120,12 @@
         <li data-time="1010" data-note=""><h3>Home</h3><p>You leave with the plan written down and a number you can message.</p></li>
         <li data-time="1000" data-note="next day"><h3>Dr Jane checks in</h3><p>A short WhatsApp message to see how you slept. Signed, as always, by her.</p></li>
       </ol>
-      <svg class="wave" viewBox="0 0 300 40" aria-hidden="true"><path pathLength="1" d="M0 20 C 25 20, 25 6, 50 6 S 75 34, 100 34 S 125 6, 150 6 S 175 34, 200 34 S 225 6, 250 6 S 275 20, 300 20"/></svg>
+      <svg class="ecg" viewBox="0 0 300 60" aria-hidden="true">
+        <path id="ecg-path" class="ecg-base" pathLength="1" d="M0 40 H22 Q26 33 30 40 H38 L41 44 L46 6 L51 54 L55 40 H65 Q71 28 77 40 H122 Q126 33 130 40 H138 L141 44 L146 6 L151 54 L155 40 H165 Q171 28 177 40 H222 Q226 33 230 40 H238 L241 44 L246 6 L251 54 L255 40 H265 Q271 28 277 40 H300"/>
+        <path class="ecg-trail" pathLength="1" d="M0 40 H22 Q26 33 30 40 H38 L41 44 L46 6 L51 54 L55 40 H65 Q71 28 77 40 H122 Q126 33 130 40 H138 L141 44 L146 6 L151 54 L155 40 H165 Q171 28 177 40 H222 Q226 33 230 40 H238 L241 44 L246 6 L251 54 L255 40 H265 Q271 28 277 40 H300"/>
+        <path class="ecg-run" pathLength="1" d="M0 40 H22 Q26 33 30 40 H38 L41 44 L46 6 L51 54 L55 40 H65 Q71 28 77 40 H122 Q126 33 130 40 H138 L141 44 L146 6 L151 54 L155 40 H165 Q171 28 177 40 H222 Q226 33 230 40 H238 L241 44 L246 6 L251 54 L255 40 H265 Q271 28 277 40 H300"/>
+        <circle class="ecg-head" r="3.2"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.625;1" calcMode="linear"><mpath href="#ecg-path"/></animateMotion><animate attributeName="opacity" dur="3.2s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6;0.66;1"/></circle>
+      </svg>
       <p class="tbc">An example first visit, step by step.</p>
     </div>
     <div class="frame visit-frame" aria-hidden="true">
