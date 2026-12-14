@@ -118,7 +118,7 @@
 
     // Dark band: the arch flattens as it rises to the top of the screen (as on the reference)
     const bt = book.getBoundingClientRect().top;
-    set(book, "--arch", `${((small ? 56 : 140) * clamp((bt + 60) / (vh * 0.75))).toFixed(1)}px`);
+    set(book, "--arch", `${((small ? 56 : 140) * clamp((bt - vh * 0.2) / (vh * 0.6))).toFixed(1)}px`); // full arch low on screen, flat once its top reaches the upper fifth
 
     set(mark, "--p", reduce ? 1 : clamp(1 - (foot.getBoundingClientRect().bottom - vh) / (vh * 0.6)).toFixed(3)); // settles exactly at the page end
   };

@@ -227,10 +227,11 @@ button, input { font: inherit; color: inherit; }
 .doc-copy .serif { max-width: 40ch; }
 .signature { font-family: var(--hand); font-size: 44px; color: var(--pen); line-height: 1; transform: rotate(-4deg); transform-origin: left; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .signature small { font-family: var(--sans); font-size: 11px; letter-spacing: .22em; color: var(--ink-2); }
-.team { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.team li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 16px 10px 10px; border-radius: 18px; border: 1px dashed rgba(22,34,29,.25); font-size: 15px; }
-.team small { grid-column: 2; font-size: 12px; color: var(--ink-2); }
-.mono-s { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--pen); }
+/* three equal cards in one row at every width, so nothing wraps into a gap */
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.team li { display: grid; justify-items: start; gap: 2px; padding: 14px; border-radius: 18px; border: 1px dashed rgba(22,34,29,.25); font-size: 15px; min-width: 0; }
+.team small { font-size: 12px; color: var(--ink-2); }
+.mono-s { width: 32px; height: 32px; margin-bottom: 10px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--pen); }
 
 /* ---------- care plan: tri-fold letter (mechanics from the reference) ---------- */
 .brief { position: relative; z-index: 2; height: 290vh; overflow: clip; }
@@ -302,6 +303,7 @@ button, input { font: inherit; color: inherit; }
 .bk-back::before { content: "← "; }
 .bk-back:hover { color: var(--white); }
 .bk-reason { display: inline-flex; justify-self: start; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; border-radius: 99px; background: rgba(223,240,79,.12); color: var(--lime); font-size: 14px; }
+.bk-reason[hidden] { display: none; }
 .bk-reason button { border: 0; background: none; color: inherit; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; }
 .bk-reason button:hover { background: rgba(223,240,79,.15); }
 .bk-step { display: none; gap: 20px; }
