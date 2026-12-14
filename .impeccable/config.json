@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T15:19:34.777Z",
+        "reason": "Claude triage: #help and #visit .frame imgs are scroll-driven crossfade stacks; JS sets .is-on so one image is always at opacity 1"
+      }
+    ]
+  }
+}
