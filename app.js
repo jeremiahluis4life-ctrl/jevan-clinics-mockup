@@ -46,7 +46,7 @@
   const setClock = (hhmm) => cols.forEach((c, i) => (c.firstChild.style.transform = `translateY(-${hhmm[i]}em)`));
 
   // Sticky step scenes (help, visit)
-  const steps = $$("#visit .steps li"), clockNote = $(".clock-note"), visitFrame = $(".visit-frame");
+  const steps = $$("#visit .steps li"), clockNote = $(".clock-note"), visitFrame = $(".visit-frame"), ecg = $(".ecg"), ecgPath = $(".ecg-base"), ecgHead = $(".ecg-head"), ecgLen = ecgPath.getTotalLength();
   const scenes = $$("[data-steps]").map((sec) => ({
     sec, n: +sec.dataset.steps, cur: -1,
     items: $$(".help-list > li, .steps > li", sec),
@@ -86,6 +86,10 @@
     scenes.forEach((s) => {
       const p = prog(s.sec);
       activate(s, Math.min(s.n - 1, Math.floor(p * s.n)));
+      if (s.sec.id === "visit") { // heart trace follows the scroll; the head sits on the tip
+        const w = reduce ? 1 : p, pt = ecgPath.getPointAtLength(w * ecgLen);
+        set(ecg, "--wp", w.toFixed(4)); ecgHead.setAttribute("cx", pt.x); ecgHead.setAttribute("cy", pt.y);
+      }
     });
 
     // Full-bleed media shrinks into its half, then the copy arrives
